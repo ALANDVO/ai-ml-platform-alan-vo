@@ -86,6 +86,15 @@ class AdaptiveBenchmarkResult:
 
 
 def _percentile(values: List[float], p: float) -> float:
+    """Compute the p-th percentile of a list of values using linear interpolation.
+
+    Args:
+        values: List of numeric values.
+        p: Percentile to compute (0-100).
+
+    Returns:
+        The percentile value. Returns 0.0 for empty lists.
+    """
     if not values:
         return 0.0
     sorted_vals = sorted(values)

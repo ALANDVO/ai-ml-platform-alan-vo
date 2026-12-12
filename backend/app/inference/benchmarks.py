@@ -174,15 +174,11 @@ class BatchingBenchmark:
 
         await asyncio.gather(*tasks)
 
-        # Collect final batch sizes from batcher internal state if available
-        final_stats = batcher.stats()
-        total_batches = final_stats.get("total_batches", 1)
-        total_items = final_stats.get("total_items", total_requests)
+        # Use actual batch sizes tracked by DynamicBatcher
+        self._batch_sizes = list(batcher._batch_sizes)
+        total_batches = len(self._batch_sizes) if self._batch_sizes else 1
+        total_items = sum(self._batch_sizes) if self._batch_sizes else total_requests
         avg_batch = total_items / total_batches if total_batches > 0 else 1
-
-        # Reconstruct batch sizes from total items/batches (approximation)
-        self._batch_sizes = [min(self.max_batch, total_items // total_batches + (1 if i < total_items % total_batches else 0))
-                             for i in range(total_batches)]
 
         duration_s = (max(self._latencies) if self._latencies else 0) / 1000
         throughput = total_requests / duration_s if duration_s > 0 else 0

@@ -82,6 +82,7 @@ class DynamicBatcher:
             if not self._queue:
                 return
             batch = list(self._queue)
+            self._batch_sizes.append(len(batch))
             self._queue.clear()
             self._first_item_time = None
         if batch:

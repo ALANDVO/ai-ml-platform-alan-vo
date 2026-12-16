@@ -22,6 +22,11 @@ def test_percentile():
     assert _percentile([7], 50) == 7
     assert _percentile([42], 99) == 42
     assert _percentile([1, 3], 50) == 2.0
+    # Edge cases: p=0 returns minimum, p=100 returns maximum
+    assert _percentile([1, 2, 3, 4, 5], 0) == 1
+    assert _percentile([1, 2, 3, 4, 5], 100) == 5
+    assert _percentile([42], 0) == 42
+    assert _percentile([42], 100) == 42
 
 
 @pytest.mark.asyncio

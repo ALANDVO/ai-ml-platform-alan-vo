@@ -38,5 +38,15 @@
     "status": "active",
     "created_at": 1792538123.5426798,
     "run_count": 0
+  },
+  {
+    "id": "4c44853c-2d10-4ecc-9f2c-982fbbc05622",
+    "name": "Integration-Exp",
+    "description": "Integration test run",
+    "dataset": "cifar10",
+    "framework": "pytorch",
+    "status": "active",
+    "created_at": 1798365659.6896913,
+    "run_count": 0
   }
 ]

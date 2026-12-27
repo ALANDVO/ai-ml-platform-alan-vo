@@ -1,6 +1,14 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
+
+## 1.11.1 — work-in-progress checkpoint
+
+- Fixed import path in `backend/app/inference/serving.py` to resolve package-relative import issues, enabling full test suite execution.
 
 Partial code published for continued development. Known issues: STATUS.md.
 

@@ -7,7 +7,7 @@ from typing import List, Optional, Dict, Any
 
 import numpy as np
 
-from ..api.schemas import PredictRequest, PredictResponse
+from app.api.schemas import PredictRequest, PredictResponse
 from .batching import DynamicBatcher
 
 logger = logging.getLogger(__name__)

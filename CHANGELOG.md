@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.12.1 — work-in-progress checkpoint
+
+- Improved `_percentile()` in `backend/app/inference/benchmarks.py` with input validation
+  - Clamps `p` parameter to [0, 100] range for robustness
+  - Updated docstring to document the clamping behavior
+- All 26 existing tests pass without modification
+
 ## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

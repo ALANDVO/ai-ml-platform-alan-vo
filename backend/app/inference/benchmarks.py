@@ -93,13 +93,17 @@ def _percentile(values: List[float], p: float) -> float:
 
     Args:
         values: List of numeric values.
-        p: Percentile to compute (0-100).
+        p: Percentile to compute (0-100). Values outside [0, 100] are clamped.
 
     Returns:
         The percentile value. Returns 0.0 for empty lists.
     """
     if not values:
         return 0.0
+    if p < 0:
+        p = 0
+    if p > 100:
+        p = 100
     sorted_vals = sorted(values)
     k = (len(sorted_vals) - 1) * p / 100
     f = int(k)
